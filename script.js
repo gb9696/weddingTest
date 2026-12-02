@@ -53,7 +53,12 @@
     f.appendChild(img); gal.appendChild(f);
   });
   if (C.gallery.length > FIRST) {
-    $("galMore").onclick = () => { gal.classList.add("all"); $("galMore").remove(); };
+    // 펼치기 ↔ 접기
+    $("galMore").onclick = () => {
+      const open = gal.classList.toggle("all");
+      $("galMore").textContent = open ? "사진 접기" : "사진 더보기";
+      if (!open) gal.closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
   } else $("galMore").remove();
 
   /* 라이트박스 */
